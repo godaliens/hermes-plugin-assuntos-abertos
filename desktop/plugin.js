@@ -18,7 +18,7 @@ import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host, useQuery, queryClien
 const PLUGIN_ID = 'assuntos-abertos'
 const ROUTE = '/assuntos-abertos'
 // Visível na página: responde "qual build está rodando?" sem changelog.
-const VERSION = '0.2.1'
+const VERSION = '0.3.0'
 
 function ago(ts) {
   if (!ts) return '?'
@@ -189,11 +189,42 @@ function AssuntosPage({ rest }) {
 export default {
   id: PLUGIN_ID,
   name: 'Assuntos Abertos',
-  version: '0.1.0',
+  version: VERSION,
   description:
     'Página com os assuntos em aberto dos chats (marcador ## ●), com clique para abrir a conversa.',
   defaultEnabled: true,
   register(ctx) {
+    // A metade DESKTOP é única e app-level: existe em toda conexão e agente.
+    // A metade AGENT (as rotas /api/plugins/…) só existe onde foi instalada.
+    // Sem isso a página aparecia na sidebar em agentes onde só sabia responder
+    // 404 — visível e quebrada é pior que invisível.
+    // `when` é a visibilidade dinâmica da área: a nav some quando o backend
+    // daquele agente não responde.
+    let backendOk = false
+    const probe = async () => {
+      try {
+        await ctx.rest('/assuntos')
+        backendOk = true
+      } catch {
+        backendOk = false
+      }
+    }
+    probe()
+
+    // Sonda de novo quando o agente ativo muda (host.state.profile é um atom).
+    const readProfile = () =>
+      host.state && host.state.profile && host.state.profile.get
+        ? host.state.profile.get()
+        : null
+    let lastProfile = readProfile()
+    ctx.setInterval(() => {
+      const now = readProfile()
+      if (now !== lastProfile) {
+        lastProfile = now
+        probe()
+      }
+    }, 2000)
+
     ctx.register({
       id: 'page',
       area: ROUTES_AREA,
@@ -203,11 +234,15 @@ export default {
     ctx.register({
       id: 'nav',
       area: SIDEBAR_NAV_AREA,
+      // Só aparece onde o backend desta instalação existe.
+      when: () => backendOk,
       data: { path: ROUTE, label: 'Assuntos', codicon: 'checklist' },
     })
     ctx.register({
       id: 'cmd',
       area: PALETTE_AREA,
+      // Mesma regra no ⌘K: sem backend, o comando não é oferecido.
+      when: () => backendOk,
       data: {
         id: 'assuntos-abertos.open',
         label: 'Assuntos Abertos: Abrir página',
