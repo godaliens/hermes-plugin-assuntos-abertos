@@ -118,7 +118,7 @@ function AssuntosPage({ rest }) {
               'só abertos',
             ],
           }),
-          jsx('button', { onClick: load, disabled: busy, style: btn, children: busy ? '…' : 'Atualizar' }),
+          jsx('button', { onClick: reload, disabled: busy, style: btn, children: busy ? '…' : 'Atualizar' }),
         ],
       }),
       rows.length === 0
