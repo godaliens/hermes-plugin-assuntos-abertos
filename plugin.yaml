@@ -1,0 +1,13 @@
+name: assuntos-abertos
+version: "0.1.0"
+description: >-
+  A page in Hermes Desktop listing the subjects still open across your chats
+  (marked in the conversation text with "## ● Subject"), one click to open the
+  conversation they belong to. The backend reads state.db read-only and extracts
+  the subjects; the desktop half only renders them. A subject closes when its
+  chat receives the line "✅ RESOLVIDO: <subject>".
+author: godaliens
+homepage: https://github.com/godaliens/hermes-plugin-assuntos-abertos
+license: MIT
+requires_hermes: ">=0.23.0"
+tags: [desktop, sessions, chats, subjects, dashboard]
