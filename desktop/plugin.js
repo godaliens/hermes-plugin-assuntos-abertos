@@ -18,7 +18,7 @@ import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host, useQuery, queryClien
 const PLUGIN_ID = 'assuntos-abertos'
 const ROUTE = '/assuntos-abertos'
 // Visível na página: responde "qual build está rodando?" sem changelog.
-const VERSION = '0.1.1'
+const VERSION = '0.2.0'
 
 function ago(ts) {
   if (!ts) return '?'
@@ -53,14 +53,19 @@ function AssuntosPage({ rest }) {
   }
 
   if (err) {
+    const notFound = /\b404\b|not found/i.test(err)
     return jsxs('div', {
       style: { padding: 24 },
       children: [
         jsx('h2', { children: 'Assuntos em aberto' }),
         jsx('p', { style: { color: 'var(--ui-red, #e5484d)' }, children: `Erro ao ler o backend: ${err}` }),
         jsx('p', {
-          style: { color: 'var(--muted-foreground)', fontSize: 12 },
-          children: 'O backend half precisa estar ativo no perfil (Settings → Plugins).',
+          style: { color: 'var(--muted-foreground)', fontSize: 12, lineHeight: 1.6 },
+          children: notFound
+            ? 'Esta conexão não tem a metade backend do plugin. O plugin precisa de DUAS instalações ' +
+              'por máquina: uma com alvo Desktop (a página) e uma com alvo Backend (as rotas). ' +
+              'Instale de novo escolhendo Backend.'
+            : 'Verifique se o plugin está habilitado em Settings → Plugins nesta conexão.',
         }),
       ],
     })
@@ -124,9 +129,18 @@ function AssuntosPage({ rest }) {
         ],
       }),
       rows.length === 0
-        ? jsx('p', {
-            style: { color: 'var(--muted-foreground)' },
-            children: 'Nenhum assunto. Marque com "## ● Assunto" nos chats.',
+        ? jsxs('div', {
+            style: { color: 'var(--muted-foreground)', fontSize: 13, lineHeight: 1.6 },
+            children: [
+              jsx('p', { style: { margin: '0 0 8px' }, children: 'Nenhum assunto aberto neste banco.' }),
+              jsx('p', {
+                style: { margin: 0, fontSize: 12 },
+                children:
+                  'Cada máquina lê o seu próprio state.db. Esta conexão não tem assuntos marcados ' +
+                  'ou tem as sessões em outra máquina (troque de conexão para ver as daquela). ' +
+                  'Para marcar: escreva "## ● Assunto" no chat.',
+              }),
+            ],
           })
         : jsxs('table', {
             style: { width: '100%', borderCollapse: 'collapse', fontSize: 13 },
