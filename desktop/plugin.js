@@ -17,6 +17,8 @@ import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host, useQuery, queryClien
 
 const PLUGIN_ID = 'assuntos-abertos'
 const ROUTE = '/assuntos-abertos'
+// Visível na página: responde "qual build está rodando?" sem changelog.
+const VERSION = '0.1.1'
 
 function ago(ts) {
   if (!ts) return '?'
@@ -96,7 +98,7 @@ function AssuntosPage({ rest }) {
       }),
       jsx('div', {
         style: { color: 'var(--muted-foreground)', fontSize: 12, margin: '4px 0 14px' },
-        children: 'Fecha um assunto escrevendo ✅ RESOLVIDO: <assunto> no chat.',
+        children: `v${VERSION} · Fecha um assunto escrevendo ✅ RESOLVIDO: <assunto> no chat.`,
       }),
       jsxs('div', {
         style: { display: 'flex', gap: 10, alignItems: 'center', marginBottom: 14 },

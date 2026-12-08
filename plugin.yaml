@@ -1,5 +1,5 @@
 name: assuntos-abertos
-version: "0.1.0"
+version: "0.1.1"
 description: >-
   A page in Hermes Desktop listing the subjects still open across your chats
   (marked in the conversation text with "## ● Subject"), one click to open the
