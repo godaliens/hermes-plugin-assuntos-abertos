@@ -18,7 +18,7 @@ import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host, useQuery, queryClien
 const PLUGIN_ID = 'assuntos-abertos'
 const ROUTE = '/assuntos-abertos'
 // Visível na página: responde "qual build está rodando?" sem changelog.
-const VERSION = '0.2.0'
+const VERSION = '0.2.1'
 
 function ago(ts) {
   if (!ts) return '?'
@@ -62,9 +62,9 @@ function AssuntosPage({ rest }) {
         jsx('p', {
           style: { color: 'var(--muted-foreground)', fontSize: 12, lineHeight: 1.6 },
           children: notFound
-            ? 'Esta conexão não tem a metade backend do plugin. O plugin precisa de DUAS instalações ' +
-              'por máquina: uma com alvo Desktop (a página) e uma com alvo Backend (as rotas). ' +
-              'Instale de novo escolhendo Backend.'
+            ? 'Esta conexão/agente não tem a metade backend do plugin. Em Settings → Plugins, ' +
+              'a coluna AGENT tem um seletor: escolha o agente certo e clique Install here ' +
+              '(ou re-instale com alvo Backend). A coluna DESKTOP é único e serve todas as conexões.'
             : 'Verifique se o plugin está habilitado em Settings → Plugins nesta conexão.',
         }),
       ],
