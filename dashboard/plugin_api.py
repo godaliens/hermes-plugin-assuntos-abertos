@@ -18,8 +18,9 @@ router = APIRouter()
 STATE = Path.home() / ".hermes" / "state.db"
 # `## 🟡` / `### 🟠` — emoji COLORIDO (o `●` U+25CF é glifo de texto e herda
 # a cor do tema: bola branca no tema escuro). `●`/`○` legados seguem aceitos
-# para os assuntos já gravados no banco.
-OPEN = re.compile(r"^#{2,3}\s*(?:🟡|🟠|●|○)\s*(.+)$")
+# para os assuntos já gravados no banco. `\ufe0f?` = variation selector
+# opcional (VS16 grudaria no nome do assunto).
+OPEN = re.compile(r"^#{2,3}\s*(?:🟡\ufe0f?|🟠\ufe0f?|●|○)\s*(.+)$")
 CLOSED = re.compile(r"(✅|RESOLVIDO|FECHADO|CONCLU[ÍI]DO)", re.I)
 # Fechamento explícito: precisa COMEÇAR com o verbo. `| Tailscale | ✅ ativo |`
 # e `→ conectou ✅` são prosa e não fecham nada.
