@@ -18,7 +18,12 @@ import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host, useQuery, queryClien
 const PLUGIN_ID = 'assuntos-abertos'
 const ROUTE = '/assuntos-abertos'
 // Visível na página: responde "qual build está rodando?" sem changelog.
-const VERSION = '0.3.0'
+const VERSION = '0.4.0'
+
+// Emoji COLORIDO, não glifo de texto: `●` (U+25CF) herda a cor do tema e
+// vira bola branca no tema escuro. `🟡` = aberto, `✅` = resolvido.
+const MARK_OPEN = '🟡'
+const MARK_RESOLVED = '✅'
 
 function ago(ts) {
   if (!ts) return '?'
@@ -138,7 +143,7 @@ function AssuntosPage({ rest }) {
                 children:
                   'Cada máquina lê o seu próprio state.db. Esta conexão não tem assuntos marcados ' +
                   'ou tem as sessões em outra máquina (troque de conexão para ver as daquela). ' +
-                  'Para marcar: escreva "## ● Assunto" no chat.',
+                  'Para marcar: escreva "## 🟡 Assunto" no chat.',
               }),
             ],
           })
@@ -147,7 +152,7 @@ function AssuntosPage({ rest }) {
             children: [
               jsx('thead', {
                 children: jsx('tr', {
-                  children: ['Assunto', 'Chat', 'Território', 'Toque', ''].map((h) =>
+                  children: ['Assunto', '', 'Chat', 'Território', 'Toque', ''].map((h) =>
                     jsx('th', {
                       style: {
                         textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid var(--border)',
@@ -163,6 +168,10 @@ function AssuntosPage({ rest }) {
                     style: { borderBottom: '1px solid var(--border)' },
                     children: [
                       jsx('td', { style: { padding: '6px 8px' }, children: a.assunto }),
+                      jsx('td', {
+                        style: { padding: '6px 8px', whiteSpace: 'nowrap' },
+                        children: a.status === 'open' ? MARK_OPEN : MARK_RESOLVED,
+                      }),
                       jsx('td', { style: { padding: '6px 8px', color: 'var(--muted-foreground)' }, children: a.chat }),
                       jsx('td', {
                         style: { padding: '6px 8px', color: 'var(--muted-foreground)', fontSize: 12 },
@@ -191,7 +200,7 @@ export default {
   name: 'Assuntos Abertos',
   version: VERSION,
   description:
-    'Página com os assuntos em aberto dos chats (marcador ## ●), com clique para abrir a conversa.',
+    'Página com os assuntos em aberto dos chats (marcador ## 🟡), com clique para abrir a conversa.',
   defaultEnabled: true,
   register(ctx) {
     // A metade DESKTOP é única e app-level: existe em toda conexão e agente.

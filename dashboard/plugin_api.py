@@ -16,7 +16,10 @@ from fastapi import APIRouter
 router = APIRouter()
 
 STATE = Path.home() / ".hermes" / "state.db"
-OPEN = re.compile(r"^#{2,3}\s*[●○]\s*(.+)$")
+# `## 🟡` / `### 🟠` — emoji COLORIDO (o `●` U+25CF é glifo de texto e herda
+# a cor do tema: bola branca no tema escuro). `●`/`○` legados seguem aceitos
+# para os assuntos já gravados no banco.
+OPEN = re.compile(r"^#{2,3}\s*(?:🟡|🟠|●|○)\s*(.+)$")
 CLOSED = re.compile(r"(✅|RESOLVIDO|FECHADO|CONCLU[ÍI]DO)", re.I)
 # Fechamento explícito: precisa COMEÇAR com o verbo. `| Tailscale | ✅ ativo |`
 # e `→ conectou ✅` são prosa e não fecham nada.

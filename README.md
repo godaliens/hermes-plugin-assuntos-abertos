@@ -15,7 +15,7 @@ reler tudo para saber onde cada assunto parou.
 O agente marca o assunto **no texto** da conversa:
 
 ```markdown
-## ● Recurso Y do indicador        ← abre o assunto
+## 🟡 Recurso Y do indicador       ← abre o assunto
 ... conteúdo ...
 ✅ RESOLVIDO: Recurso Y — marcadores plotados e validados
 ```
@@ -24,9 +24,13 @@ O plugin lê essas marcas, lista o que está aberto e fecha sozinho o que recebe
 o `✅ RESOLVIDO`. Nada é apagado: o histórico do chat fica intacto, só o índice
 muda.
 
-Só o glifo `●` conta como assunto. Headings comuns (`## O que encontrei`) e o
+Só os glifos `🟡`/`🟠` contam como assunto. Headings comuns (`## O que encontrei`) e o
 boilerplate de compactação (`## Goal`, `## Context Recovery`) são ignorados — a
 primeira versão sem o marcador rendeu 3.236 falsos assuntos.
+
+Os marcadores são **emoji coloridos**, não glifos de texto: o `●` (U+25CF) herda
+a cor do tema e vira bola branca no tema escuro. Os glifos legados `●`/`○`
+continuam sendo aceitos pelo parser, para os assuntos já gravados.
 
 ## Instalação
 
@@ -66,7 +70,8 @@ hermes gateway restart        # de FORA do processo do gateway
 
 ## Limites conhecidos
 
-- Só enxerga assuntos marcados com `## ●`. Chats antigos, anteriores à convenção,
+- Só enxerga assuntos marcados com `## 🟡` / `### 🟠` (e os glifos legados
+  `## ●` / `### ○`). Chats antigos, anteriores à convenção,
   não têm assuntos extraíveis — o arquivo `.md` gerado separa esses numa seção
   "antes das regras de indexação".
 - A leitura é read-only (`sqlite3 mode=ro`): o plugin nunca escreve numa sessão.
